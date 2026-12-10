@@ -69,10 +69,11 @@ function App() {
     setResult({udc: baseUdc + audienceUdc + purposeUdc, bbk: baseBbk + purposeBbk + audienceBbk, mark, rule});
   }
 
-  const textResult = result ? `Название: ${title}\nАвторы: ${authors || 'не указаны'}\nПуть: ${section} → ${direction} → ${subject}\nУДК: ${result.udc}\nББК: ${result.bbk}\nАвторский знак: ${result.mark}\n${result.rule}` : '';
-  const copy = async () => { await navigator.clipboard.writeText(textResult); };
+  const fullResult = result ? `Название: ${title}\nАвторы: ${authors || 'не указаны'}\nПуть: ${section} → ${direction} → ${subject}\nУДК: ${result.udc}\nББК: ${result.bbk}\nАвторский знак: ${result.mark}\n${result.rule}` : '';
+  const shortResult = result ? `УДК ${result.udc}\nББК ${result.bbk}\n${result.mark}\nАвторы: ${authors || 'не указаны'}\n${title}` : '';
+  const copy = async value => { await navigator.clipboard.writeText(value); };
   const download = () => {
-    const blob = new Blob([textResult], {type:'text/plain;charset=utf-8'});
+    const blob = new Blob([fullResult], {type:'text/plain;charset=utf-8'});
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob);
     link.download = 'классификация-книги.txt'; link.click(); URL.revokeObjectURL(link.href);
   };
@@ -99,7 +100,7 @@ function App() {
           <h3>Путь классификации</h3>
           <ol className="path"><li><b>Раздел знаний</b><span>{section}</span></li><li><b>Направление</b><span>{direction}</span></li><li><b>Точная тема</b><span>{subject}</span></li></ol>
           <p className="rule">{result.rule}</p>
-          <div className="actions"><button onClick={copy}>Копировать</button><button onClick={download}>Скачать</button></div>
+          <div className="actions"><button onClick={() => copy(fullResult)}>Копировать полный</button><button onClick={() => copy(shortResult)}>Копировать краткий</button><button onClick={download}>Скачать полный</button></div>
         </>}
       </section>
     </main>

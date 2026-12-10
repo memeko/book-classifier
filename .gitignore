@@ -8,4 +8,5 @@ windows-release/
 web/node_modules/
 web/dist/
 web/implementation-desktop.png
+tmp/
 
