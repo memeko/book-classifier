@@ -1,22 +1,25 @@
 import unittest
-
-from book_classification import author_mark, first_surname
+from book_classification import author_entry_word, author_mark, compose_indices
 
 
 class ClassificationTests(unittest.TestCase):
-    def test_two_letter_mark(self):
-        self.assertEqual(author_mark("Абрамов"), "02")
+    def test_author_marks(self):
+        self.assertEqual(author_mark("Книга", "Иванов И.И.")[0], "И20")
+        self.assertEqual(author_mark("Книга", "Толстой Л.Н.")[0], "Т53")
+        self.assertEqual(author_mark("Книга", "Петров П.П.")[0], "П30")
 
-    def test_one_letter_fallback(self):
-        self.assertEqual(author_mark("Гоголь"), "04")
+    def test_ambiguous_initial_uses_hyphen(self):
+        self.assertTrue(author_mark("Книга", "Орлов А.А.")[0].startswith("О-"))
 
-    def test_empty_and_non_cyrillic(self):
-        self.assertEqual(author_mark(""), "00")
-        self.assertEqual(author_mark("Smith"), "00")
+    def test_four_authors_use_title(self):
+        word, rule = author_entry_word("Современная педагогика", "А А., Б Б., В В., Г Г.")
+        self.assertEqual(word, "Современная"); self.assertIn("4+", rule)
 
-    def test_first_surname(self):
-        self.assertEqual(first_surname("Петров И.И., Сидоров А.А."), "Петров")
+    def test_no_author_uses_title(self):
+        self.assertEqual(author_entry_word("Русская история", "")[0], "Русская")
+
+    def test_compound_indices(self):
+        self.assertEqual(compose_indices("004.42", "32.973.2-018", "Учебник для вуза", "Студенты вузов"), ("004.42(075.8)", "32.973.2-018я73"))
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == "__main__": unittest.main()
