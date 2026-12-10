@@ -19,7 +19,11 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(author_entry_word("Русская история", "")[0], "Русская")
 
     def test_compound_indices(self):
-        self.assertEqual(compose_indices("004.42", "32.973.2-018", "Учебник для вуза", "Студенты вузов"), ("004.42(075.8)", "32.973.2-018я73"))
+        self.assertEqual(compose_indices("004.43", "32.973.26-018.1", "Учебное пособие для вуза", "Студенты вузов"), ("004.43(075.8)", "32.973.26-018.1я73"))
+
+    def test_school_and_college_study_aids(self):
+        self.assertEqual(compose_indices("004.43", "32.973.26-018.1", "Учебное пособие для средней школы", "Школьники"), ("004.43(075.3)", "32.973.26-018.1я721"))
+        self.assertEqual(compose_indices("004.43", "32.973.26-018.1", "Учебное пособие для СПО", "Студенты вузов"), ("004.43(075.32)", "32.973.26-018.1я723"))
 
 
 if __name__ == "__main__": unittest.main()
