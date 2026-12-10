@@ -5,4 +5,7 @@ dist/
 *.spec
 .DS_Store
 windows-release/
+web/node_modules/
+web/dist/
+web/implementation-desktop.png
 
